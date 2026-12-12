@@ -6051,3 +6051,6 @@ footer {
 .pizza-film-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px 18px; color: #e7c99f; font-size: 12px; }
 @media (max-width: 900px) { .pizza-film-hero .hero-grid { grid-template-columns: minmax(0,1fr); gap: 28px; } }
 @media (prefers-reduced-motion: reduce) { .pizza-film-hero *, .pizza-film-hero::before { animation: none !important; } }
+
+.auth-card .auth-switch { text-align: center; margin: 16px 0 0; font-size: 14px; }
+.auth-card .auth-switch button { background: none; border: 0; padding: 0; color: #c52e24; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }

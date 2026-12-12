@@ -1035,7 +1035,6 @@ function Menu(props) {
 // LOGIN AND REGISTER
 function Login({ onLogin }) {
   const [mode, setMode] = useState("login");
-  const [role, setRole] = useState("user");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -1064,10 +1063,10 @@ function Login({ onLogin }) {
     const users = readStorage("pizzahub_users", []);
 
     // ADMIN LOGIN
-    if (role === "admin") {
+    if (mode === "login" && cleanEmail === "admin@pizzahub.com") {
       if (
         cleanEmail === "admin@pizzahub.com" &&
-        password.trim() === "Admin@123"
+        password === "Admin@123"
       ) {
         onLogin({
           name: "PizzaHub Admin",
@@ -1080,13 +1079,13 @@ function Login({ onLogin }) {
       }
 
       setError(true);
-      setMessage("Invalid admin email or password.");
+      setMessage("Invalid email or password. Please try again.");
       return;
     }
 
     // USER REGISTRATION
     if (mode === "register") {
-      if (users.some(u => u.email === cleanEmail)) {
+      if (cleanEmail === "admin@pizzahub.com" || users.some(u => u.email === cleanEmail)) {
         setError(true);
         setMessage("This email is already registered. Please login.");
         return;
@@ -1145,14 +1144,6 @@ function Login({ onLogin }) {
     }
   };
 
-  const changeRole = selectedRole => {
-    setRole(selectedRole);
-    setMode("login");
-    setMessage("");
-    setError(false);
-    setPassword("");
-  };
-
   return (
     <main className="auth-page">
 
@@ -1172,73 +1163,17 @@ function Login({ onLogin }) {
 
       <form className="auth-card" onSubmit={handleSubmit}>
 
-        {/* USER / ADMIN SELECTOR */}
-        <div className="auth-role-selector">
-
-          <button
-            type="button"
-            className={role === "user" ? "active" : ""}
-            onClick={() => changeRole("user")}
-          >
-            👤 User
-          </button>
-
-          <button
-            type="button"
-            className={role === "admin" ? "active" : ""}
-            onClick={() => changeRole("admin")}
-          >
-            🛡️ Admin
-          </button>
-
-        </div>
-
-        {/* USER LOGIN / REGISTER TABS */}
-        {role === "user" && (
-          <div className="auth-tabs">
-
-            <button
-              type="button"
-              className={mode === "login" ? "selected" : ""}
-              onClick={() => {
-                setMode("login");
-                setMessage("");
-                setError(false);
-              }}
-            >
-              Login
-            </button>
-
-            <button
-              type="button"
-              className={mode === "register" ? "selected" : ""}
-              onClick={() => {
-                setMode("register");
-                setMessage("");
-                setError(false);
-              }}
-            >
-              Create account
-            </button>
-
-          </div>
-        )}
-
         <h2>
-          {role === "admin"
-            ? "Admin Login"
-            : mode === "login"
+          {mode === "login"
             ? "Welcome back!"
             : "Create your account"}
         </h2>
 
         <p className="muted">
-          {role === "admin"
-            ? "Sign in to manage your PizzaHub store."
-            : "Enter your details to continue."}
+          Enter your details to continue.
         </p>
 
-        {role === "user" && mode === "register" && (
+        {mode === "register" && (
           <label>
             Full name
             <input
@@ -1292,12 +1227,23 @@ function Login({ onLogin }) {
         )}
 
         <button type="submit" className="primary-btn full">
-          {role === "admin"
-            ? "Login as Admin"
-            : mode === "login"
+          {mode === "login"
             ? "Login"
             : "Create account"}
         </button>
+
+        <p className="auth-switch">
+          {mode === "login" ? "Don't have an account?" : "Already have an account?"}{" "}
+          <button type="button" onClick={() => {
+            setMode(mode === "login" ? "register" : "login");
+            setMessage("");
+            setError(false);
+            setPassword("");
+            setShowPassword(false);
+          }}>
+            {mode === "login" ? "Create an account" : "Login"}
+          </button>
+        </p>
 
 
 
